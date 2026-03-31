@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://celw3tbxpp2jt"]
+
+[ext_resource type="Texture2D" uid="uid://quoy0xlcf6hq" path="res://structures/hut.png" id="1_vqtc3"]
+
+[node name="Hut" type="Node2D" unique_id=118927266 groups=["hut"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2137228113]
+texture = ExtResource("1_vqtc3")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1620826858]
+vertices = PackedVector2Array(-218, -204, 206, -206, 209, 204, -204, 202)

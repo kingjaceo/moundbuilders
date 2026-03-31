@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c2ktha4f8hu1n"]
+
+[ext_resource type="Script" uid="uid://cnp00736ps7h8" path="res://people/moundbuilder.gd" id="1_nu5t3"]
+[ext_resource type="Texture2D" uid="uid://c2hy16e47235" path="res://people/moundbuilder.png" id="2_j1lfo"]
+[ext_resource type="Script" uid="uid://b4usurtn4o8qe" path="res://people/anti_state_machine.gd" id="3_t4txg"]
+[ext_resource type="Script" uid="uid://cojt03xbe05na" path="res://people/pursue_target.gd" id="4_adfwh"]
+[ext_resource type="Script" uid="uid://bpt70y8b77hx2" path="res://people/wait.gd" id="5_adfwh"]
+[ext_resource type="Script" uid="uid://dgmrpyqhaxaq2" path="res://people/person_debugger.gd" id="6_m8ode"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_adfwh"]
+radius = 80.05623
+
+[node name="Moundbuilder" type="CharacterBody2D" unique_id=931626995 groups=["person"]]
+script = ExtResource("1_nu5t3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=916529975]
+rotation = 1.5707964
+texture = ExtResource("2_j1lfo")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)
+
+[node name="MoundInteractable" type="Node" parent="." unique_id=376946920]
+
+[node name="BorrowPitInteractable" type="Node" parent="." unique_id=1071984904]
+
+[node name="ANTiStateMachine" type="Node" parent="." unique_id=1062734478]
+script = ExtResource("3_t4txg")
+
+[node name="PursueBorrowPit" type="Node" parent="ANTiStateMachine" unique_id=1328472940 node_paths=PackedStringArray("next_state")]
+script = ExtResource("4_adfwh")
+target_group = "borrow_pit"
+offset_radius = 180
+next_state = NodePath("../Dig")
+
+[node name="Dig" type="Node" parent="ANTiStateMachine" unique_id=351375489 node_paths=PackedStringArray("next_state")]
+script = ExtResource("5_adfwh")
+next_state = NodePath("../PursueMound")
+
+[node name="PursueMound" type="Node" parent="ANTiStateMachine" unique_id=1552918210 node_paths=PackedStringArray("next_state")]
+script = ExtResource("4_adfwh")
+target_group = "mound"
+offset_radius = 180
+next_state = NodePath("../Dump")
+
+[node name="Dump" type="Node" parent="ANTiStateMachine" unique_id=2038319545 node_paths=PackedStringArray("next_state")]
+script = ExtResource("5_adfwh")
+next_state = NodePath("../PursueHut")
+
+[node name="PursueHut" type="Node" parent="ANTiStateMachine" unique_id=208631684 node_paths=PackedStringArray("next_state")]
+script = ExtResource("4_adfwh")
+target_group = "hut"
+offset_radius = 180
+next_state = NodePath("../Rest")
+
+[node name="Rest" type="Node" parent="ANTiStateMachine" unique_id=1035038788 node_paths=PackedStringArray("next_state")]
+script = ExtResource("5_adfwh")
+next_state = NodePath("../PursueBorrowPit")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=2000910967]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1959190754]
+shape = SubResource("CircleShape2D_adfwh")
+
+[node name="PersonDebugger" type="Node2D" parent="." unique_id=287117246 node_paths=PackedStringArray("state_machine")]
+script = ExtResource("6_m8ode")
+state_machine = NodePath("../ANTiStateMachine")
+
+[node name="Label" type="Label" parent="PersonDebugger" unique_id=460812724]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Current State"

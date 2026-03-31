@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://banqlxhu1o81t"]
+
+[ext_resource type="Texture2D" uid="uid://cnnb4wv61thyr" path="res://earthworks/mound.png" id="1_kqjem"]
+
+[node name="Mound" type="Node2D" unique_id=1180459962 groups=["mound"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=488784798]
+texture = ExtResource("1_kqjem")

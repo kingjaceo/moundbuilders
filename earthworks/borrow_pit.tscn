@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cc2hkwqs3bnyq"]
+
+[ext_resource type="Texture2D" uid="uid://poleo5labyg6" path="res://earthworks/borrow_pit.png" id="1_yaq8x"]
+
+[node name="BorrowPit" type="Node2D" unique_id=1787677686 groups=["borrow_pit"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=784031543]
+texture = ExtResource("1_yaq8x")
